@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d1c" />
+    <meta name="description" content="Maze Muncher — a neon arcade maze chase." />
+    <title>Maze Muncher</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Maze Muncher home"><span class="brand-mark">◔</span> MAZE<span>MUNCHER</span></a>
+        <div class="top-actions"><span class="live-dot"></span><span>ARCADE MODE</span></div>
+      </header>
+      <main class="shell">
+        <section class="intro">
+          <div><p class="eyebrow">THE CLASSIC CHASE, REIMAGINED</p><h1>Find your <em>way out.</em></h1><p class="sub">Clear the maze. Dodge the ghosts. Eat every last dot.</p></div>
+          <div class="level-pill"><span>LEVEL</span><strong id="level">01</strong></div>
+        </section>
+        <section class="game-layout">
+          <div class="board-wrap">
+            <div class="board-heading"><span><i></i> GAME IN PROGRESS</span><span id="status">READY</span></div>
+            <canvas id="game" width="560" height="620" aria-label="Maze Muncher game board"></canvas>
+            <div class="mobile-controls" aria-label="Touch controls">
+              <button data-dir="up" aria-label="Move up">▲</button>
+              <div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+            </div>
+          </div>
+          <aside class="sidebar">
+            <div class="score-card"><span class="card-label">YOUR SCORE</span><strong id="score">000000</strong><div class="best-line">BEST <b id="best">000000</b></div></div>
+            <div class="stat-card"><div><span class="card-label">LIVES</span><div id="lives" class="hearts">♥ ♥ ♥</div></div><div><span class="card-label">DOTS LEFT</span><strong id="dots-left">0</strong></div></div>
+            <div class="legend-card"><span class="card-label">GHOST SQUAD</span><div class="ghost-row"><i class="ghost-dot pink"></i><span>Blush <small>Chaser</small></span></div><div class="ghost-row"><i class="ghost-dot cyan"></i><span>Frost <small>Ambusher</small></span></div><div class="ghost-row"><i class="ghost-dot orange"></i><span>Ember <small>Wanderer</small></span></div><div class="ghost-row"><i class="ghost-dot violet"></i><span>Shade <small>Trickster</small></span></div></div>
+            <button id="start" class="primary-btn">▶ <span>START GAME</span></button>
+            <button id="pause" class="secondary-btn" disabled>Ⅱ <span>PAUSE</span></button>
+            <p class="hint">MOVE <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> OR <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><br>PAUSE <kbd>P</kbd> / <kbd>ESC</kbd></p>
+          </aside>
+        </section>
+        <footer>MAZE MUNCHER <span>•</span> BUILT FOR THE LOVE OF ARCADE</footer>
+      </main>
+      <div id="overlay" class="overlay"><div class="overlay-card"><div class="overlay-icon">◔</div><p class="eyebrow">READY PLAYER ONE?</p><h2>THE MAZE IS <em>YOURS.</em></h2><p>Collect every glowing dot and stay one step ahead of the ghosts.</p><button id="overlay-start" class="primary-btn">▶ <span>LET'S PLAY</span></button></div></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
