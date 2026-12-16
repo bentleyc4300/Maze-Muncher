@@ -6,7 +6,17 @@
     <meta name="theme-color" content="#080d1c" />
     <meta name="description" content="Maze Muncher — a neon arcade maze chase." />
     <title>Maze Muncher</title>
-  </head>
+  
+<style id="arcade-password-style">
+#arcade-password-gate{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;padding:20px;background:rgba(3,8,18,.82);backdrop-filter:blur(9px);font-family:Arial,Helvetica,sans-serif}
+#arcade-password-gate[aria-hidden="false"]{display:grid}
+#arcade-password-gate .gate-card{width:min(390px,100%);padding:28px;border:1px solid #64748b;border-radius:18px;background:#101827;color:#f8fafc;box-shadow:0 24px 80px #0009;text-align:center}
+#arcade-password-gate h2{margin:0 0 8px;font-size:25px}#arcade-password-gate p{color:#aab7ca;font-size:14px;line-height:1.5}
+#arcade-password-gate input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #52627a;border-radius:9px;background:#080f1c;color:#fff;font-size:16px;outline:none}
+#arcade-password-gate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:9px;background:#8b7cff;color:#101322;font-weight:800;font-size:15px;cursor:pointer}
+#arcade-password-error{min-height:18px;color:#ff9292!important;margin:10px 0 0}
+</style>
+</head>
   <body>
     <div id="app">
       <header class="topbar">
@@ -41,5 +51,51 @@
       <div id="overlay" class="overlay"><div class="overlay-card"><div class="overlay-icon">◔</div><p class="eyebrow">READY PLAYER ONE?</p><h2>THE MAZE IS <em>YOURS.</em></h2><p>Collect every glowing dot and stay one step ahead of the ghosts.</p><button id="overlay-start" class="primary-btn">▶ <span>LET'S PLAY</span></button></div></div>
     </div>
     <script type="module" src="/src/main.js"></script>
-  </body>
+  <div id="arcade-password-gate" aria-hidden="true">
+ <form class="gate-card" id="arcade-password-form">
+  <div style="font-size:30px;margin-bottom:8px">🔒</div>
+  <h2>Ready to play?</h2>
+  <p>Enter the game password to unlock gameplay.</p>
+  <input id="arcade-password-input" type="password" autocomplete="current-password" placeholder="Game password" aria-label="Game password" required>
+  <button type="submit">UNLOCK GAME</button>
+  <p id="arcade-password-error" aria-live="polite"></p>
+ </form>
+</div>
+<script>
+(()=>{
+ const KEY='arcade-game-unlocked-v1';
+ const HASH='698ee9a6268e1f8725b7c382e81a637a1ad3947445c331160f9fe2e64def69af';
+ const SELECTORS=['#start','#overlay-start'];
+ const gate=document.getElementById('arcade-password-gate');
+ const form=document.getElementById('arcade-password-form');
+ const input=document.getElementById('arcade-password-input');
+ const error=document.getElementById('arcade-password-error');
+ let pending=null;
+ const unlocked=()=>localStorage.getItem(KEY)==='1';
+ document.addEventListener('click',event=>{
+   if(unlocked())return;
+   const target=event.target instanceof Element?event.target:null;
+   const button=target&&target.closest(SELECTORS.join(','));
+   if(!button)return;
+   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+   pending=button;gate.setAttribute('aria-hidden','false');input.value='';error.textContent='';input.focus();
+ },true);
+ document.addEventListener('keydown',event=>{
+   if(unlocked())return;
+   if(event.key==='Enter' && !gate.contains(event.target)){
+     event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+     gate.setAttribute('aria-hidden','false');input.focus();
+   }
+ },true);
+ form.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.value));
+   const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+   if(actual!==HASH){error.textContent='That password is not correct. Try again.';input.select();return;}
+   localStorage.setItem(KEY,'1');gate.setAttribute('aria-hidden','true');
+   const next=pending;pending=null;if(next)next.click();
+ });
+})();
+</script>
+</body>
 </html>
