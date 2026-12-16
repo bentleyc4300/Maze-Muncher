@@ -62,38 +62,27 @@
  </form>
 </div>
 <script>
-(()=>{
+(()=> {
  const KEY='arcade-game-unlocked-v1';
  const HASH='698ee9a6268e1f8725b7c382e81a637a1ad3947445c331160f9fe2e64def69af';
- const SELECTORS=['#start','#overlay-start'];
  const gate=document.getElementById('arcade-password-gate');
  const form=document.getElementById('arcade-password-form');
  const input=document.getElementById('arcade-password-input');
  const error=document.getElementById('arcade-password-error');
- let pending=null;
+ if(!gate||!form||!input||!error)return;
  const unlocked=()=>localStorage.getItem(KEY)==='1';
- document.addEventListener('click',event=>{
-   if(unlocked())return;
-   const target=event.target instanceof Element?event.target:null;
-   const button=target&&target.closest(SELECTORS.join(','));
-   if(!button)return;
-   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-   pending=button;gate.setAttribute('aria-hidden','false');input.value='';error.textContent='';input.focus();
- },true);
- document.addEventListener('keydown',event=>{
-   if(unlocked())return;
-   if(event.key==='Enter' && !gate.contains(event.target)){
-     event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-     gate.setAttribute('aria-hidden','false');input.focus();
-   }
- },true);
+ if(!unlocked()){
+   gate.setAttribute('aria-hidden','false');
+   document.documentElement.style.overflow='hidden';
+ }
  form.addEventListener('submit',async event=>{
    event.preventDefault();
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.value));
    const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
    if(actual!==HASH){error.textContent='That password is not correct. Try again.';input.select();return;}
-   localStorage.setItem(KEY,'1');gate.setAttribute('aria-hidden','true');
-   const next=pending;pending=null;if(next)next.click();
+   localStorage.setItem(KEY,'1');
+   gate.setAttribute('aria-hidden','true');
+   document.documentElement.style.overflow='';
  });
 })();
 </script>
