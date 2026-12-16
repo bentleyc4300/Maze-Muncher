@@ -57,6 +57,7 @@
   <h2>Ready to play?</h2>
   <p>Enter the game password to unlock gameplay.</p>
   <input id="arcade-password-input" type="password" autocomplete="current-password" placeholder="Game password" aria-label="Game password" autocapitalize="off" spellcheck="false" required style="position:relative;z-index:2147483001;user-select:text;-webkit-user-select:text;pointer-events:auto">
+  <button type="button" id="arcade-password-paste" style="position:relative;z-index:2147483002;background:#26364d;color:#fff">PASTE PASSWORD</button>
   <button type="submit">UNLOCK GAME</button>
   <p id="arcade-password-error" aria-live="polite"></p>
  </form>
@@ -70,11 +71,17 @@
  const input=document.getElementById('arcade-password-input');
  const error=document.getElementById('arcade-password-error');
  if(!gate||!form||!input||!error)return;
+ window.addEventListener('keydown',event=>{if(document.activeElement===input&&(event.ctrlKey||event.metaKey)&&['v','c','x'].includes(event.key.toLowerCase()))event.stopImmediatePropagation()},true);
  input.addEventListener('keydown',event=>{if(event.ctrlKey||event.metaKey)event.stopPropagation()});
  input.addEventListener('paste',event=>event.stopPropagation());
  input.addEventListener('copy',event=>event.stopPropagation());
  input.addEventListener('cut',event=>event.stopPropagation());
  input.addEventListener('contextmenu',event=>event.stopPropagation());
+ const pasteButton=document.getElementById('arcade-password-paste');
+ if(pasteButton)pasteButton.addEventListener('click',async()=>{
+   try{input.value=await navigator.clipboard.readText();input.focus();error.textContent=input.value?'Password pasted.':'Clipboard is empty.';}
+   catch(e){input.focus();error.textContent='Use Ctrl+V (or right-click and choose Paste).';}
+ });
  const unlocked=()=>sessionStorage.getItem(KEY)==='1';
  if(!unlocked()){
    gate.setAttribute('aria-hidden','false');
