@@ -63,14 +63,14 @@
 </div>
 <script>
 (()=> {
- const KEY='arcade-game-unlocked-v1';
+ const KEY='arcade-game-unlocked-v2';
  const HASH='698ee9a6268e1f8725b7c382e81a637a1ad3947445c331160f9fe2e64def69af';
  const gate=document.getElementById('arcade-password-gate');
  const form=document.getElementById('arcade-password-form');
  const input=document.getElementById('arcade-password-input');
  const error=document.getElementById('arcade-password-error');
  if(!gate||!form||!input||!error)return;
- const unlocked=()=>localStorage.getItem(KEY)==='1';
+ const unlocked=()=>sessionStorage.getItem(KEY)==='1';
  if(!unlocked()){
    gate.setAttribute('aria-hidden','false');
    document.documentElement.style.overflow='hidden';
@@ -80,7 +80,7 @@
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.value));
    const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
    if(actual!==HASH){error.textContent='That password is not correct. Try again.';input.select();return;}
-   localStorage.setItem(KEY,'1');
+   sessionStorage.setItem(KEY,'1');
    gate.setAttribute('aria-hidden','true');
    document.documentElement.style.overflow='';
  });
