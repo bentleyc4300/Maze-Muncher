@@ -56,7 +56,7 @@
   <div style="font-size:30px;margin-bottom:8px">🔒</div>
   <h2>Ready to play?</h2>
   <p>Enter the game password to unlock gameplay.</p>
-  <input id="arcade-password-input" type="password" autocomplete="current-password" placeholder="Game password" aria-label="Game password" required>
+  <input id="arcade-password-input" type="password" autocomplete="current-password" placeholder="Game password" aria-label="Game password" autocapitalize="off" spellcheck="false" required style="position:relative;z-index:2147483001;user-select:text;-webkit-user-select:text;pointer-events:auto">
   <button type="submit">UNLOCK GAME</button>
   <p id="arcade-password-error" aria-live="polite"></p>
  </form>
@@ -70,6 +70,11 @@
  const input=document.getElementById('arcade-password-input');
  const error=document.getElementById('arcade-password-error');
  if(!gate||!form||!input||!error)return;
+ input.addEventListener('keydown',event=>{if(event.ctrlKey||event.metaKey)event.stopPropagation()});
+ input.addEventListener('paste',event=>event.stopPropagation());
+ input.addEventListener('copy',event=>event.stopPropagation());
+ input.addEventListener('cut',event=>event.stopPropagation());
+ input.addEventListener('contextmenu',event=>event.stopPropagation());
  const unlocked=()=>sessionStorage.getItem(KEY)==='1';
  if(!unlocked()){
    gate.setAttribute('aria-hidden','false');
